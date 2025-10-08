@@ -8,6 +8,7 @@
         <option value="$PROJECT_DIR$/OrderService/OrderService/pom.xml" />
         <option value="$PROJECT_DIR$/CustomerService/CustomerService/pom.xml" />
         <option value="$PROJECT_DIR$/ProductService/ProductService/pom.xml" />
+        <option value="$PROJECT_DIR$/APIGateway/APIGateway/pom.xml" />
       </list>
     </option>
   </component>

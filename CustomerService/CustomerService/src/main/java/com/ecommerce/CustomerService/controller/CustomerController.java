@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 
 
 @RestController
@@ -22,6 +23,11 @@ public class CustomerController {
     private final CustomerService customerService;
     private final CustomerRepository customerRepository;
 
+    @GetMapping
+    public List<Customer> getAllCutomers()
+    {
+        return customerRepository.findAll();
+    }
     @GetMapping("/by-name/{customerName}/order-info")
     public ResponseEntity<CustomerResponse> getCustomerForOrderByName(@PathVariable String customerName) {
         Customer customer = customerRepository.findByCustName(customerName)

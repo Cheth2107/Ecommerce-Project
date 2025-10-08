@@ -18,6 +18,29 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
+    public List<Product> getall()
+    {
+        return productRepository.findAll();
+    }
+
+    public void reduceQuantity(String productName, int quantity) {
+        Product product = productRepository.findByProductName(productName)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+        if (product.getQuantity() < quantity) {
+            throw new BusinessException("Product quantity less than requested quantity");
+        }
+        product.setQuantity(product.getQuantity() - quantity);
+        productRepository.save(product);
+    }
+
+    public void increaseQuantity(Long productId, int quantity) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product Not found"));
+
+        product.setQuantity(product.getQuantity() + quantity);
+        productRepository.save(product);
+    }
+
     public List<ProductResponse> getAllProducts(){
         return productRepository.findAll()
                 .stream()
